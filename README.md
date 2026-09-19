@@ -13,11 +13,23 @@ A robust, high-precision microservice written in **Go** that calculates cross-ex
 - **Financial Math:** `github.com/shopspring/decimal`
 - **External Data:** Binance API (`api.binance.com/api/v3/ticker/price`)
 
-## ⚙️ Setup & Installation
+## ⚙️ Run
 
-1. Clone the repository and navigate to the directory.
-2. Install dependencies:
-   ```bash
-   go mod init [github.com/card0re/crypto-rate-calculator](https://github.com/card0re/crypto-rate-calculator)
-   go get [github.com/shopspring/decimal](https://github.com/shopspring/decimal)
-   go mod tidy
+```bash
+git clone https://github.com/card0re/crypto-rate-calculator.git
+cd crypto-rate-calculator
+export ADMIN_TOKEN=change-me   # protects admin routes
+go run .                       # listens on :8081 (override with PORT)
+```
+
+## 📡 API
+
+```bash
+# live cross-rate with 1% platform fee
+curl "http://localhost:8081/api/v1/rate?from=BTC&to=ETH"
+
+# admin: pin a fixed rate for a pair
+curl -X POST http://localhost:8081/api/v1/admin/rates \
+  -H "X-Admin-Token: change-me" -H "Content-Type: application/json" \
+  -d '{"pair":"BTC-ETH","rate":"25.5"}'
+```
